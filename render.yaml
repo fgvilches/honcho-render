@@ -1,0 +1,43 @@
+# Honcho self-hosted en Render Free + Neon Free (sin tarjeta).
+# Los valores sync:false se cargan en el Dashboard de Render como secretos.
+
+services:
+  - type: web
+    name: honcho-memory
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerCommand: '/bin/sh docker/entrypoint-render.sh'
+    healthCheckPath: /health
+    envVars:
+      - key: DB_CONNECTION_URI
+        sync: false
+      - key: LLM_OPENAI_API_KEY
+        sync: false
+      - key: AUTH_JWT_SECRET
+        sync: false
+      - key: AUTH_USE_AUTH
+        value: 'true'
+      - key: CACHE_ENABLED
+        value: 'false'
+      - key: VECTOR_STORE_TYPE
+        value: pgvector
+      - key: API_WORKERS
+        value: '1'
+      - key: DERIVER_WORKERS
+        value: '1'
+      - key: DB_POOL_SIZE
+        value: '2'
+      - key: DB_MAX_OVERFLOW
+        value: '5'
+      - key: DB_CONNECT_TIMEOUT_SECONDS
+        value: '10'
+      - key: DERIVER_POLLING_SLEEP_INTERVAL_SECONDS
+        value: '5'
+      - key: DERIVER_POLLING_SLEEP_MAX_INTERVAL_SECONDS
+        value: '60'
+      - key: TELEMETRY_ENABLED
+        value: 'false'
+      - key: LOG_LEVEL
+        value: INFO
